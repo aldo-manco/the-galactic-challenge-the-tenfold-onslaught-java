@@ -32,16 +32,22 @@ public class EnemyTypeBasic extends EnemyType {
 
     private int scoreIncrement;
     private int violence;
+    private double bulletSpeed;
 
     private int stateMachine;
 
     public EnemyTypeBasic(double xPosition, double yPosition, int rows, int columns, EnemyBulletHandler bulletHandler, double speed, int scoreIncrement, int violence, int stateMachine, String imagePath) {
+        this(xPosition, yPosition, rows, columns, bulletHandler, speed, scoreIncrement, violence, 2.5d, stateMachine, imagePath);
+    }
+
+    public EnemyTypeBasic(double xPosition, double yPosition, int rows, int columns, EnemyBulletHandler bulletHandler, double speed, int scoreIncrement, int violence, double bulletSpeed, int stateMachine, String imagePath) {
 
         super(bulletHandler);
 
         this.speed = speed;
         this.scoreIncrement = scoreIncrement;
         this.violence = violence;
+        this.bulletSpeed = bulletSpeed;
 
         this.stateMachine = stateMachine;
 
@@ -73,7 +79,7 @@ public class EnemyTypeBasic extends EnemyType {
         this.getRectangle().x = (int) spriteEnemy.getXPosition();
 
         if (shootTimer.timerEvent(shootTime)) {
-            getBulletHandler().addBullet(new EnemyBasicBullet(getRectangle().x, getRectangle().y));
+            getBulletHandler().addBullet(new EnemyBasicBullet(getRectangle().x, getRectangle().y, bulletSpeed));
             shootTime = new Random().nextInt(violence);
         }
     }

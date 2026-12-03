@@ -3,6 +3,7 @@ package org.aldomanco.game_screen;
 import org.aldomanco.display.Display;
 import org.aldomanco.handler.EnemyBulletHandler;
 import org.aldomanco.levels.Level;
+import org.aldomanco.levels.LevelConfig;
 import org.aldomanco.sound.Sound;
 import org.aldomanco.sprite.SpriteAnimation;
 import org.aldomanco.state.StateMachine;
@@ -36,6 +37,7 @@ public class SinglePlayerScreen extends SuperStateMachine {
 
     private int limitBullet, scoreIncrement, violence, rowsOfEnemies;
     double speedEnemies;
+    private double bulletSpeed;
 
     private static Sound floatingInSpace = new Sound("/org/aldomanco/media/sounds/floatingInSpace.wav");
 
@@ -46,13 +48,9 @@ public class SinglePlayerScreen extends SuperStateMachine {
         bulletHandler = new EnemyBulletHandler();
         player = new Player(Display.WIDTH / 2 - 50, Display.HEIGHT - 175, 50, 50, blocks, 200);
 
-        this.limitBullet = 100;
-        this.speedEnemies = 1.2;
-        this.scoreIncrement = 1;
-        this.violence = 11_750;
-        this.rowsOfEnemies = 5;
+        applyLevelConfig(1);
 
-        level = new Level(player, bulletHandler, limitBullet, speedEnemies, scoreIncrement, violence, 1, rowsOfEnemies);
+        level = new Level(player, bulletHandler, limitBullet, speedEnemies, scoreIncrement, violence, bulletSpeed, 1, rowsOfEnemies);
 
         wallpaper = new SpriteAnimation(0, 0, 1, 29, 100, "/org/aldomanco/media/sprites/GiphyGameScreen.png");
         wallpaper.setWidth(800);
@@ -60,6 +58,16 @@ public class SinglePlayerScreen extends SuperStateMachine {
 
         this.setRectangle(new Rectangle((int) wallpaper.getXPosition(), (int) wallpaper.getYPosition(), wallpaper.getWidth(), wallpaper.getHeight()));
         wallpaper.setLoop(true);
+    }
+
+    private void applyLevelConfig(int levelNumber) {
+        LevelConfig config = LevelConfig.forLevel(levelNumber);
+        this.limitBullet = config.limitBullet;
+        this.speedEnemies = config.speedEnemies;
+        this.scoreIncrement = config.scoreIncrement;
+        this.violence = config.violence;
+        this.bulletSpeed = config.bulletSpeed;
+        this.rowsOfEnemies = config.rowsOfEnemies;
     }
 
     @SuppressWarnings("all")
@@ -81,7 +89,8 @@ public class SinglePlayerScreen extends SuperStateMachine {
                 level.reset();
 
                 if (SCORE < 150) {
-                    level = new Level(player, bulletHandler, 100, 1.2, 1, 11_750, 1, 5);
+                    applyLevelConfig(1);
+                    level = new Level(player, bulletHandler, limitBullet, speedEnemies, scoreIncrement, violence, bulletSpeed, 1, rowsOfEnemies);
                     SinglePlayerScreen.SCORE=0;
                     ScoreScreen.state = 1;
                     getStateMachine().setState((byte) 3);
@@ -89,7 +98,7 @@ public class SinglePlayerScreen extends SuperStateMachine {
                     bulletHandler.reset();
                 } else {
                     SCORE -= 150;
-                    level = new Level(player, bulletHandler, limitBullet, speedEnemies, 0, violence, getLevel(), rowsOfEnemies);
+                    level = new Level(player, bulletHandler, limitBullet, speedEnemies, 0, violence, bulletSpeed, getLevel(), rowsOfEnemies);
                 }
             }
         }
@@ -102,76 +111,17 @@ public class SinglePlayerScreen extends SuperStateMachine {
 
                 level.reset();
 
-                if (level.getCurrentLevel() == 1) {
-                    limitBullet = 100;
-                    speedEnemies = 1.25;
-                    scoreIncrement = 2;
-                    violence = 11_250;
-                    level.setCurrentLevel(2);
-                    rowsOfEnemies = 5;
-                } else if (level.getCurrentLevel() == 2) {
-                    limitBullet = 100;
-                    speedEnemies = 1.3;
-                    scoreIncrement = 3;
-                    violence = 10_750;
-                    level.setCurrentLevel(3);
-                    rowsOfEnemies = 5;
-                } else if (level.getCurrentLevel() == 3) {
-                    limitBullet = 100;
-                    speedEnemies = 1.35;
-                    scoreIncrement = 3;
-                    violence = 10_500;
-                    level.setCurrentLevel(4);
-                    rowsOfEnemies = 5;
-                } else if (level.getCurrentLevel() == 4) {
-                    limitBullet = 100;
-                    speedEnemies = 1.4;
-                    scoreIncrement = 4;
-                    violence = 10_250;
-                    level.setCurrentLevel(5);
-                    rowsOfEnemies = 5;
-                } else if (level.getCurrentLevel() == 5) {
-                    limitBullet = 100;
-                    speedEnemies = 1.45;
-                    scoreIncrement = 4;
-                    violence = 10_000;
-                    level.setCurrentLevel(6);
-                    rowsOfEnemies = 5;
-                } else if (level.getCurrentLevel() == 6) {
-                    limitBullet = 100;
-                    speedEnemies = 1.3;
-                    scoreIncrement = 5;
-                    violence = 11_000;
-                    level.setCurrentLevel(7);
-                    rowsOfEnemies = 6;
-                } else if (level.getCurrentLevel() == 7) {
-                    limitBullet = 100;
-                    speedEnemies = 1.35;
-                    scoreIncrement = 5;
-                    violence = 10_750;
-                    level.setCurrentLevel(8);
-                    rowsOfEnemies = 6;
-                } else if (level.getCurrentLevel() == 8) {
-                    limitBullet = 80;
-                    speedEnemies = 1.2;
-                    scoreIncrement = 6;
-                    violence = 11_500;
-                    level.setCurrentLevel(9);
-                    rowsOfEnemies = 6;
-                } else if (level.getCurrentLevel() == 9) {
-                    limitBullet = 64;
-                    speedEnemies = 1.2;
-                    scoreIncrement = 7;
-                    violence = 11_000;
-                    level.setCurrentLevel(10);
-                    rowsOfEnemies = 5;
+                if (level.getCurrentLevel() < 10) {
+                    int nextLevel = level.getCurrentLevel() + 1;
+                    applyLevelConfig(nextLevel);
+                    level.setCurrentLevel(nextLevel);
                 } else if (level.getCurrentLevel() == 10) {
                     ScoreScreen.state = 2;
                     getStateMachine().setState((byte) 3);
                     level.reset();
                 }
 
-                level = new Level(player, bulletHandler, limitBullet, speedEnemies, scoreIncrement, violence, getLevel(), rowsOfEnemies);
+                level = new Level(player, bulletHandler, limitBullet, speedEnemies, scoreIncrement, violence, bulletSpeed, getLevel(), rowsOfEnemies);
             }
         }
     }

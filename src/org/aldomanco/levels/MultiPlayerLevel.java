@@ -26,11 +26,16 @@ public class MultiPlayerLevel {
     private double speedEnemies;
     private int scoreIncrement;
     private int violence;
+    private double bulletSpeed;
 
     private int currentLevel;
     private int rowsOfEnemies;
 
     public MultiPlayerLevel(Player player, EnemyBulletHandler bulletHandler, int limit, double speedEnemies, int scoreIncrement, int violence, int currentLevel, int rowsOfEnemies) {
+        this(player, bulletHandler, limit, speedEnemies, scoreIncrement, violence, 2.5d, currentLevel, rowsOfEnemies);
+    }
+
+    public MultiPlayerLevel(Player player, EnemyBulletHandler bulletHandler, int limit, double speedEnemies, int scoreIncrement, int violence, double bulletSpeed, int currentLevel, int rowsOfEnemies) {
 
         this.player = player;
         this.bulletHandler = bulletHandler;
@@ -38,6 +43,7 @@ public class MultiPlayerLevel {
         this.speedEnemies = speedEnemies;
         this.scoreIncrement = scoreIncrement;
         this.violence = violence;
+        this.bulletSpeed = bulletSpeed;
 
         this.currentLevel = currentLevel;
         this.rowsOfEnemies = rowsOfEnemies;
@@ -161,55 +167,6 @@ public class MultiPlayerLevel {
 
     @SuppressWarnings("all")
     public void addEnemies() {
-
-        EnemyType enemy = null;
-
-        for (int y = 0; y < rowsOfEnemies; y++) {
-
-            for (int x = 0; x < 10; x++) {
-
-                if (rowsOfEnemies == 5) {
-                    switch (y) {
-                        case 0:
-                            enemy = new EnemyTypeBasic(150 + (x * 40), 25 + (y * 40), 1, 3, bulletHandler, speedEnemies, scoreIncrement, violence, 2, "/org/aldomanco/media/sprites/Invader1.png");
-                            break;
-                        case 1:
-                            enemy = new EnemyTypeBasic(150 + (x * 40), 25 + (y * 40), 1, 3, bulletHandler, speedEnemies, scoreIncrement, violence, 2, "/org/aldomanco/media/sprites/Invader2.png");
-                            break;
-                        case 2:
-                            enemy = new EnemyTypeBasic(150 + (x * 40), 25 + (y * 40), 1, 3, bulletHandler, speedEnemies, scoreIncrement, violence, 2, "/org/aldomanco/media/sprites/Invader3.png");
-                            break;
-                        case 3:
-                            enemy = new EnemyTypeBasic(150 + (x * 40), 25 + (y * 40), 1, 3, bulletHandler, speedEnemies, scoreIncrement, violence, 2, "/org/aldomanco/media/sprites/Invader4.png");
-                            break;
-                        case 4:
-                            enemy = new EnemyTypeBasic(150 + (x * 40), 25 + (y * 40), 1, 3, bulletHandler, speedEnemies, scoreIncrement, violence, 2, "/org/aldomanco/media/sprites/Invader6.png");
-                            break;
-                    }
-                } else if (rowsOfEnemies == 6) {
-                    switch (y) {
-                        case 0:
-                            enemy = new EnemyTypeBasic(150 + (x * 40), 25 + (y * 40), 1, 3, bulletHandler, speedEnemies, scoreIncrement, violence, 2, "/org/aldomanco/media/sprites/Invader1.png");
-                            break;
-                        case 1:
-                            enemy = new EnemyTypeBasic(150 + (x * 40), 25 + (y * 40), 1, 3, bulletHandler, speedEnemies, scoreIncrement, violence, 2, "/org/aldomanco/media/sprites/Invader2.png");
-                            break;
-                        case 2:
-                            enemy = new EnemyTypeBasic(150 + (x * 40), 25 + (y * 40), 1, 3, bulletHandler, speedEnemies, scoreIncrement, violence, 2, "/org/aldomanco/media/sprites/Invader3.png");
-                            break;
-                        case 3:
-                            enemy = new EnemyTypeBasic(150 + (x * 40), 25 + (y * 40), 1, 3, bulletHandler, speedEnemies, scoreIncrement, violence, 2, "/org/aldomanco/media/sprites/Invader4.png");
-                            break;
-                        case 4:
-                            enemy = new EnemyTypeBasic(150 + (x * 40), 25 + (y * 40), 1, 3, bulletHandler, speedEnemies, scoreIncrement, violence, 2, "/org/aldomanco/media/sprites/Invader5.png");
-                            break;
-                        case 5:
-                            enemy = new EnemyTypeBasic(150 + (x * 40), 25 + (y * 40), 1, 3, bulletHandler, speedEnemies, scoreIncrement, violence, 2, "/org/aldomanco/media/sprites/Invader6.png");
-                            break;
-                    }
-                }
-                enemies.add(enemy);
-            }
-        }
+        Level.addEnemiesForMode(enemies, bulletHandler, speedEnemies, scoreIncrement, violence, bulletSpeed, rowsOfEnemies, 2);
     }
 }

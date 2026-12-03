@@ -16,6 +16,11 @@ public class EnemyBasicBullet extends EnemyWeaponType {
     private int xPosition, yPosition;
 
     public EnemyBasicBullet(double xPosition, double yPosition) {
+        this(xPosition, yPosition, 2.5d);
+    }
+
+    public EnemyBasicBullet(double xPosition, double yPosition, double speed) {
+        this.speed = speed;
         bullet = new Rectangle((int) xPosition, (int) yPosition, 5, 5);
         setXPosition((int) xPosition);
         setYPosition((int) yPosition);
