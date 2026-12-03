@@ -10,18 +10,34 @@ import org.aldomanco.state.SuperStateMachine;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.io.File;
+import java.io.IOException;
 
 /**
  * Created by unieuro on 12/23/2019.
  */
 public class MenuScreen extends SuperStateMachine implements KeyListener {
 
-    private Font fontTitle = new Font("Press Start 2P Regular", Font.PLAIN, 48);
-    private Font fontMenu = new Font("Press Start 2P Regular", Font.PLAIN, 24);
+    private Font fontTitle = loadFont(48f);
+    private Font fontMenu = loadFont(24f);
+
+    public static Font loadFont(float size) {
+        try {
+            File fontFile = new File("resources/Fonts/Press_Start_2P/PressStart2P-Regular.ttf");
+            if (fontFile.exists()) {
+                Font baseFont = Font.createFont(Font.TRUETYPE_FONT, fontFile);
+                GraphicsEnvironment.getLocalGraphicsEnvironment().registerFont(baseFont);
+                return baseFont.deriveFont(Font.PLAIN, size);
+            }
+        } catch (FontFormatException | IOException e) {
+            e.printStackTrace();
+        }
+        return new Font("Press Start 2P Regular", Font.PLAIN, (int) size);
+    }
 
     private String title = "Space Invaders";
-    private String singlePlayer = "Press Enter - Single Player";
-    private String multiPlayer = "Press Space - Two Players";
+    private String singlePlayer = "Press Space - Single Player";
+    private String multiPlayer = "Press Enter - Two Players";
     private String about = "Press A - About";
     private String exit = "Press Esc - Exit";
 
@@ -86,11 +102,11 @@ public class MenuScreen extends SuperStateMachine implements KeyListener {
     @Override
     public void keyReleased(KeyEvent keyEvent) {
 
-        if (keyEvent.getKeyCode() == KeyEvent.VK_ENTER) {
+        if (keyEvent.getKeyCode() == KeyEvent.VK_SPACE) {
             stopExperience();
             SinglePlayerScreen.playSpaceSound();
             getStateMachine().setState((byte) 1);
-        }else if (keyEvent.getKeyCode()==KeyEvent.VK_SPACE){
+        }else if (keyEvent.getKeyCode()==KeyEvent.VK_ENTER){
             stopExperience();
             SinglePlayerScreen.playSpaceSound();
             getStateMachine().setState((byte) 2);

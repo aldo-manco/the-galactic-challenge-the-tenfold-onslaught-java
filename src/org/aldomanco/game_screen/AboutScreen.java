@@ -19,7 +19,7 @@ public class AboutScreen extends SuperStateMachine implements KeyListener {
     private Rectangle rectangle;
     public static int state;
 
-    private Font font = new Font("Press Start 2P Regular", Font.PLAIN, 24);
+    private Font font = MenuScreen.loadFont(24f);
 
     public AboutScreen(StateMachine stateMachine) {
         super(stateMachine);
