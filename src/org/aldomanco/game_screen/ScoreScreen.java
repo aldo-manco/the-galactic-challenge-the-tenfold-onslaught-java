@@ -55,7 +55,7 @@ public class ScoreScreen extends SuperStateMachine implements KeyListener {
         graphic.setFont(font);
 
         if (state == 1 && SinglePlayerScreen.SCORE>0) {
-            String playerScore = "SCORE: " + SinglePlayerScreen.SCORE;
+            String playerScore = "YOU WON!! SCORE: " + SinglePlayerScreen.SCORE;
             int playerScoreWidth = graphic.getFontMetrics().stringWidth(playerScore);
             graphic.drawString(playerScore, (Display.WIDTH / 2) - (playerScoreWidth / 2), Display.HEIGHT / 2+220);
         } else if (state==1 && SinglePlayerScreen.SCORE==0){

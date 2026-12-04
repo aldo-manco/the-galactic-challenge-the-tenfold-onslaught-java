@@ -123,11 +123,16 @@ public class MultiPlayerScreen extends SuperStateMachine {
                         whichPlayer = 2;
                         applyLevelConfig(1);
                         level.setCurrentLevel(1);
+                        blocks.reset();
+                        bulletHandler.reset();
                     } else {
                         ScoreScreen.state = 2;
                         getStateMachine().setState((byte) 3);
                         whichPlayer = 1;
-                        level.reset();
+                        applyLevelConfig(1);
+                        level.setCurrentLevel(1);
+                        blocks.reset();
+                        bulletHandler.reset();
                     }
                 }
 

@@ -116,9 +116,12 @@ public class SinglePlayerScreen extends SuperStateMachine {
                     applyLevelConfig(nextLevel);
                     level.setCurrentLevel(nextLevel);
                 } else if (level.getCurrentLevel() == 10) {
-                    ScoreScreen.state = 2;
+                    ScoreScreen.state = 1;
                     getStateMachine().setState((byte) 3);
-                    level.reset();
+                    applyLevelConfig(1);
+                    level.setCurrentLevel(1);
+                    blocks.reset();
+                    bulletHandler.reset();
                 }
 
                 level = new Level(player, bulletHandler, limitBullet, speedEnemies, scoreIncrement, violence, bulletSpeed, getLevel(), rowsOfEnemies);
